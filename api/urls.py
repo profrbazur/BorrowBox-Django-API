@@ -7,6 +7,7 @@ from .views import (
     CourseListAPIView,
     StudentListCreateAPIView,
     StudentRetrieveUpdateAPIView,
+    StudentDeleteAPIView,
     EmployeeListAPIView,
 )
 
@@ -18,5 +19,6 @@ urlpatterns = [
     path('courses/', CourseListAPIView.as_view(), name='course-list'),
     path('students/', StudentListCreateAPIView.as_view(), name='student-list-create'),
     path('students/<int:pk>/', StudentRetrieveUpdateAPIView.as_view(), name='student-detail-update'),
+    path('students/<int:pk>/delete/', StudentDeleteAPIView.as_view(), name='student-delete'),
     path('employees/', EmployeeListAPIView.as_view(), name='employee-list'),
 ]

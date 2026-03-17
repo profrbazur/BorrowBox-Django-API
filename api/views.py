@@ -83,6 +83,11 @@ class StudentRetrieveUpdateAPIView(generics.RetrieveUpdateAPIView):
     parser_classes = [MultiPartParser, FormParser, JSONParser]
 
 
+class StudentDeleteAPIView(generics.DestroyAPIView):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+
 class EmployeeListAPIView(generics.ListAPIView):
     queryset = Employee.objects.select_related(
         'department',
