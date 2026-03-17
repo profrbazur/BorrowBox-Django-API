@@ -71,6 +71,18 @@ class StudentListCreateAPIView(generics.ListCreateAPIView):
         )
 
 
+class StudentRetrieveUpdateAPIView(generics.RetrieveUpdateAPIView):
+    queryset = Student.objects.select_related(
+        'course',
+        'course__department',
+        'course__department__college',
+        'role',
+        'status',
+    ).all()
+    serializer_class = StudentSerializer
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
+
+
 class EmployeeListAPIView(generics.ListAPIView):
     queryset = Employee.objects.select_related(
         'department',
