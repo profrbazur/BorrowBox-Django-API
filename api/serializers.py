@@ -98,6 +98,10 @@ class StudentSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
         ]
+        extra_kwargs = {
+            'role': {'read_only': True},
+            'status': {'read_only': True},
+        }
 
 
 class EmployeeSerializer(serializers.ModelSerializer):
@@ -138,4 +142,3 @@ class EmployeeSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at',
         ]
-

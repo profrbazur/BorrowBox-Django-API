@@ -1,4 +1,5 @@
 from rest_framework import generics
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from .models import (
     Role,
     Status,
@@ -44,7 +45,7 @@ class CourseListAPIView(generics.ListAPIView):
     serializer_class = CourseSerializer
 
 
-class StudentListAPIView(generics.ListAPIView):
+class StudentListCreateAPIView(generics.ListCreateAPIView):
     queryset = Student.objects.select_related(
         'course',
         'course__department',
@@ -53,6 +54,21 @@ class StudentListAPIView(generics.ListAPIView):
         'status',
     ).all().order_by('last_name', 'first_name')
     serializer_class = StudentSerializer
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
+
+    def perform_create(self, serializer):
+        student_role, _ = Role.objects.get_or_create(
+            role_name='Student',
+            defaults={'description': 'Student borrower access'}
+        )
+        active_status, _ = Status.objects.get_or_create(
+            status_name='Active'
+        )
+
+        serializer.save(
+            role=student_role,
+            status=active_status
+        )
 
 
 class EmployeeListAPIView(generics.ListAPIView):
@@ -62,4 +78,3 @@ class EmployeeListAPIView(generics.ListAPIView):
         'status',
     ).all().order_by('last_name', 'first_name')
     serializer_class = EmployeeSerializer
-
